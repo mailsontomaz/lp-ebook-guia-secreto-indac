@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
+  <!-- Preload da imagem oficial do Mockup em 2K (Background do Hero) -->
+  <link rel="preload" as="image" href="https://email-editor-production.s3.amazonaws.com/images/811533/Ebook/Book_and_smartphone_displaying_d%E2%80%A6_2K_20260923191228.jpeg">
+  
   <style>
     /* ==========================================================================
        RESET & COMPATIBILIDADE RD STATION MARKETING (FULL-BLEED EDGES)
@@ -158,22 +161,80 @@
     .header-cta-btn svg { width: 14px; height: 14px; fill: #25D366; }
 
     /* ==========================================================================
-       HERO CURTO DE OBRIGADO
+       HERO DE OBRIGADO COM BACKGROUND MOCKUP DE PALCO
        ========================================================================== */
     .obrigado-hero {
       position: relative;
-      padding: 64px 0 72px;
-      border-bottom: 1px solid var(--filete);
+      background-color: var(--ink);
+      /* Imagem oficial do Mockup em 2K como background do Hero */
+      background-image: url('https://email-editor-production.s3.amazonaws.com/images/811533/Ebook/Book_and_smartphone_displaying_d%E2%80%A6_2K_20260923191228.jpeg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: 70% center;
+      padding: clamp(56px, 6vw, 84px) 0 clamp(64px, 7vw, 92px);
       overflow: hidden;
+      border-bottom: 1px solid var(--filete);
+      min-height: clamp(620px, 48vw, 820px);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Sobreposição Theatrical Scrim:
+       - Escurece o lado esquerdo (0-45%) para máximo contraste e legibilidade do texto e botão;
+       - Mantém a área central-direita (48-85%) LÍMPIDA e ILUMINADA para o livro e smartphone se destacarem sob os holofotes;
+       - Gradiente vertical para transição suave com o header no topo e a seção seguinte na base. */
+    .obrigado-backdrop-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        /* Transição vertical suave no topo e na base */
+        linear-gradient(to bottom,
+          rgba(20, 20, 20, 0.94) 0%,
+          rgba(20, 20, 20, 0.35) 12%,
+          rgba(20, 20, 20, 0) 24%,
+          rgba(20, 20, 20, 0) 74%,
+          rgba(20, 20, 20, 0.72) 88%,
+          #141414 100%
+        ),
+        /* Vinheta horizontal de palco: escurece o texto à esquerda, abre a luz no mockup à direita */
+        linear-gradient(to right,
+          rgba(20, 20, 20, 0.98) 0%,
+          rgba(20, 20, 20, 0.94) 30%,
+          rgba(20, 20, 20, 0.85) 42%,
+          rgba(20, 20, 20, 0.30) 48%,
+          rgba(20, 20, 20, 0) 52%,
+          rgba(20, 20, 20, 0) 84%,
+          rgba(20, 20, 20, 0.65) 94%,
+          rgba(20, 20, 20, 0.90) 100%
+        );
+    }
+
+    /* Grafismo de Raios Canônico (opacidade 0.45) */
+    .hero-bg-rays {
+      position: absolute;
+      right: -80px;
+      top: -30px;
+      width: min(55vw, 560px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 2;
     }
 
     .obrigado-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 0.85fr);
+      gap: clamp(24px, 4vw, 56px);
       align-items: center;
       position: relative;
-      z-index: 2;
+      z-index: 3;
+    }
+
+    .obrigado-copy {
+      max-width: 580px;
+      position: relative;
+      z-index: 3;
     }
 
     .hero-badge {
@@ -211,6 +272,7 @@
       text-transform: uppercase;
       color: var(--papel);
       margin: 0 0 18px 0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
     }
 
     .hero-title span {
@@ -224,6 +286,7 @@
       color: var(--texto-2);
       margin: 0 0 28px 0;
       font-weight: 400;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .btn-download-solid {
@@ -259,12 +322,14 @@
       gap: 14px;
       margin-top: 28px;
       padding: 16px 20px;
-      background: rgba(245, 241, 232, 0.04);
+      background: rgba(20, 20, 20, 0.75);
       border-left: 3px solid var(--acento);
       border-top: 1px solid var(--filete);
       border-right: 1px solid var(--filete);
       border-bottom: 1px solid var(--filete);
       max-width: 580px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .email-alert-icon {
@@ -279,14 +344,46 @@
       color: var(--texto-2);
     }
 
-    .obrigado-media-wrap {
+    /* Coluna do Mockup / Palco */
+    .obrigado-mockup-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 440px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .obrigado-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      background: rgba(20, 20, 20, 0.85);
+      border: 1px solid var(--filete-forte);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--papel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin-top: auto;
+      margin-bottom: 8px;
+    }
+
+    .obrigado-mockup-card {
+      display: none;
+      width: 100%;
       border: 1px solid var(--filete);
       background: var(--ink-suave);
       border-radius: 0;
       overflow: hidden;
     }
 
-    .obrigado-media-wrap img {
+    .obrigado-mockup-card img {
       width: 100%;
       height: auto;
       display: block;
@@ -598,13 +695,33 @@
     /* ==========================================================================
        RESPONSIVIDADE (MOBILE & TABLET)
        ========================================================================== */
-    @media (max-width: 991px) {
+    @media (max-width: 991px) and (min-width: 768px) {
+      .obrigado-hero {
+        background-position: center top;
+        padding: 48px 0 64px;
+        min-height: auto;
+        display: block;
+      }
+      .obrigado-backdrop-overlay {
+        background: linear-gradient(to bottom,
+          rgba(20, 20, 20, 0.96) 0%,
+          rgba(20, 20, 20, 0.88) 35%,
+          rgba(20, 20, 20, 0.82) 70%,
+          #141414 100%
+        );
+      }
       .obrigado-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 36px;
       }
-      .obrigado-hero {
-        padding: 40px 0 60px;
+      .obrigado-mockup-col {
+        min-height: auto;
+      }
+      .obrigado-stage-badge {
+        display: none !important;
+      }
+      .obrigado-mockup-card {
+        display: block !important;
       }
       .quiz-feature-section, .pathways-section {
         padding: 60px 0;
@@ -612,6 +729,33 @@
     }
 
     @media (max-width: 767px) {
+      .obrigado-hero {
+        background-image: 
+          linear-gradient(to bottom, rgba(20, 20, 20, 0.88) 0%, rgba(20, 20, 20, 0.96) 42%, #141414 100%),
+          url('https://email-editor-production.s3.amazonaws.com/images/811533/Ebook/Book_and_smartphone_displaying_d%E2%80%A6_2K_20260923191228.jpeg');
+        background-size: cover;
+        background-position: center top;
+        padding: 32px 0 48px;
+        min-height: auto;
+        display: block;
+      }
+      .obrigado-backdrop-overlay {
+        display: none;
+      }
+      .obrigado-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .obrigado-mockup-col {
+        min-height: auto;
+      }
+      .obrigado-stage-badge {
+        display: none !important;
+      }
+      .obrigado-mockup-card {
+        display: block !important;
+        margin-top: 8px;
+      }
       .hero-title {
         font-size: 34px;
       }
@@ -646,9 +790,42 @@
 
   <main>
     <!-- ==========================================================================
-         HERO CURTO DE OBRIGADO
+         HERO CURTO DE OBRIGADO COM BACKGROUND MOCKUP DE PALCO
          ========================================================================== -->
-    <section class="obrigado-hero">
+    <section class="obrigado-hero" id="hero-obrigado">
+      <!-- Sobreposição Theatrical Scrim para legibilidade e destaque do mockup -->
+      <div class="obrigado-backdrop-overlay" aria-hidden="true"></div>
+
+      <!-- Grafismo de Raios Canônico (22 linhas completas do Design System INDAC) -->
+      <div class="hero-bg-rays" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" style="width:100%;display:block">
+          <g stroke="#d9342b" stroke-width="1.1">
+            <line x1="100" y1="100" x2="100" y2="6"/>
+            <line x1="100" y1="100" x2="124" y2="9"/>
+            <line x1="100" y1="100" x2="147" y2="20"/>
+            <line x1="100" y1="100" x2="166" y2="39"/>
+            <line x1="100" y1="100" x2="180" y2="63"/>
+            <line x1="100" y1="100" x2="191" y2="88"/>
+            <line x1="100" y1="100" x2="194" y2="112"/>
+            <line x1="100" y1="100" x2="186" y2="139"/>
+            <line x1="100" y1="100" x2="168" y2="162"/>
+            <line x1="100" y1="100" x2="143" y2="182"/>
+            <line x1="100" y1="100" x2="118" y2="192"/>
+            <line x1="100" y1="100" x2="100" y2="194"/>
+            <line x1="100" y1="100" x2="76" y2="191"/>
+            <line x1="100" y1="100" x2="53" y2="180"/>
+            <line x1="100" y1="100" x2="34" y2="161"/>
+            <line x1="100" y1="100" x2="20" y2="137"/>
+            <line x1="100" y1="100" x2="9" y2="112"/>
+            <line x1="100" y1="100" x2="6" y2="88"/>
+            <line x1="100" y1="100" x2="14" y2="61"/>
+            <line x1="100" y1="100" x2="29" y2="38"/>
+            <line x1="100" y1="100" x2="49" y2="20"/>
+            <line x1="100" y1="100" x2="74" y2="9"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="indac-container">
         <div class="obrigado-grid">
           
@@ -690,16 +867,28 @@
             </div>
           </div>
 
-          <!-- Mockup oficial ao lado no desktop e abaixo no mobile -->
-          <!-- TROCAR: URL do mockup em WebP no Gerenciador de Arquivos do RD -->
-          <div class="obrigado-media-wrap">
-            <img 
-              src="https://email-editor-production.s3.amazonaws.com/images/811533/Ebook/Book_and_smartphone_displaying_d%E2%80%A6_2K_20260923191228.jpeg" 
-              alt="O Guia (Não Tão) Secreto Para Se Tornar Ator - Edição INDAC" 
-              width="1920" 
-              height="1080" 
-              loading="eager"
-            >
+          <!-- Coluna da Direita: Palco do Mockup -->
+          <div class="obrigado-mockup-col">
+            <!-- Pílula no desktop ancorando o palco do mockup da imagem de fundo -->
+            <div class="obrigado-stage-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d9342b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span>Ebook em PDF · Download Liberado</span>
+            </div>
+
+            <!-- Card visual do mockup (oculto no desktop, exibido no mobile para visualização do livro) -->
+            <!-- TROCAR: URL do mockup em WebP no Gerenciador de Arquivos do RD -->
+            <div class="obrigado-mockup-card">
+              <img 
+                src="https://email-editor-production.s3.amazonaws.com/images/811533/Ebook/Book_and_smartphone_displaying_d%E2%80%A6_2K_20260923191228.jpeg" 
+                alt="O Guia (Não Tão) Secreto Para Se Tornar Ator - Edição INDAC" 
+                width="1920" 
+                height="1080" 
+                loading="eager"
+              >
+            </div>
           </div>
 
         </div>
